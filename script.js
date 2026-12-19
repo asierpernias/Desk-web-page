@@ -1,10 +1,12 @@
-// 1. grab the glass from the page
-
+// grabs
+const stage = document.querySelector(".stage");
 const glass = document.querySelector(".magnifying-glass");
-// 2. remember where the glass is (x and y)
+const props = document.querySelectorAll(".object");
 
+// 2. remember where the glass is (x and y)
 let x = 0;
 let y = 0;
+
 // 3. when a key is pressed...
 document.onkeydown = function (event) {
     // a. ignore keys that aren't arrows
@@ -24,7 +26,7 @@ document.onkeydown = function (event) {
 
         if (x < 0) { x = 0 };
         if (x > 700) { x = 700 };
-        if (y < 0) { y = 0 };
+        if (y < -100 ) { y = -100 };
         if (y > 400) { y = 400 };
         
         // d. move: put the glass at the new position
@@ -32,12 +34,13 @@ document.onkeydown = function (event) {
         glass.style.top = y - 10 + "px";
 
         // e. check: is the glass on the website object?
-
-       const props = document.querySelectorAll(".object");
-
+        stage.className = "stage"
         for (const prop of props) {
             if (x === prop.offsetLeft && y === prop.offsetTop) {
                 prop.classList.add("big");
+                stage.classList.add("open-" + prop.id);
+            } else{
+                prop.classList.remove("big")
             }
         }
             
