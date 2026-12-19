@@ -2,7 +2,7 @@
 const stage = document.querySelector(".stage");
 const glass = document.querySelector(".magnifying-glass");
 const props = document.querySelectorAll(".object");
-
+const audio = new Audio("music/cajon.mp3");
 // 2. remember where the glass is (x and y)
 let x = 0;
 let y = 0;
@@ -38,6 +38,8 @@ document.onkeydown = function (event) {
         for (const prop of props) {
             if (x === prop.offsetLeft && y === prop.offsetTop) {
                 prop.classList.add("big");
+                audio.currentTime = 1;
+                audio.play();
                 stage.classList.add("open-" + prop.id);
             } else{
                 prop.classList.remove("big")
